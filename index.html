@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./logo.png">
+    <title>长度单位换算器</title>
+    <!-- Tailwind CSS -->
+    <script src="./static/css/3.4.17.css"></script>
+    <!-- Font Awesome -->
+    <link href="./static/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind自定义主题 -->
+     <script src="./static/js/Tailwind.js"></script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .input-focus {
+                @apply focus:ring-2 focus:ring-primary/50 focus:border-primary focus:outline-none;
+            }
+            .card-shadow {
+                @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
+            }
+            .btn-effect {
+                @apply transform hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-200;
+            }
+            .copy-btn {
+                @apply bg-copy hover:bg-copy/90 text-white px-3 py-3 rounded-r-lg btn-effect flex items-center justify-center transition-colors duration-200;
+            }
+            .no-spinner::-webkit-outer-spin-button,
+            .no-spinner::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+            .no-spinner {
+                -moz-appearance: textfield;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen font-sans text-dark">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- 页面标题 -->
+        <header class="text-center mb-10">
+            <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent mb-2">
+                长度单位换算器
+            </h1>
+            <p class="text-gray-600 text-lg">支持米、厘米、毫米、英寸和英尺的相互转换</p>
+        </header>
+        
+        <!-- 主换算卡片 -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow mb-8">
+            <!-- 清空按钮区域 -->
+            <div class="flex justify-end mb-6">
+                <button id="reset-btn" class="bg-reset hover:bg-reset/90 text-white px-4 py-2 rounded-lg btn-effect flex items-center transition-colors duration-200">
+                    <i class="fa fa-trash-o mr-2"></i> 清空所有
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- 米输入框 -->
+                <div class="relative">
+                    <label for="meters" class="block text-sm font-medium text-gray-700 mb-1">米 (m)</label>
+                    <div class="relative flex">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 z-10">
+                            <i class="fa fa-arrows-h"></i>
+                        </span>
+                        <input type="number" id="meters" class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-l-lg input-focus transition-all duration-200 no-spinner" placeholder="输入米数" min="0">
+                        <button class="copy-btn" data-target="meters" title="复制米数值">
+                            <i class="fa fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 厘米输入框 -->
+                <div class="relative">
+                    <label for="centimeters" class="block text-sm font-medium text-gray-700 mb-1">厘米 (cm)</label>
+                    <div class="relative flex">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 z-10">
+                            <i class="fa fa-arrows-h"></i>
+                        </span>
+                        <input type="number" id="centimeters" class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-l-lg input-focus transition-all duration-200 no-spinner" placeholder="输入厘米数" min="0">
+                        <button class="copy-btn" data-target="centimeters" title="复制厘米数值">
+                            <i class="fa fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 毫米输入框 -->
+                <div class="relative">
+                    <label for="millimeters" class="block text-sm font-medium text-gray-700 mb-1">毫米 (mm)</label>
+                    <div class="relative flex">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 z-10">
+                            <i class="fa fa-arrows-h"></i>
+                        </span>
+                        <input type="number" id="millimeters" class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-l-lg input-focus transition-all duration-200 no-spinner" placeholder="输入毫米数" min="0">
+                        <button class="copy-btn" data-target="millimeters" title="复制毫米数值">
+                            <i class="fa fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 英寸输入框 -->
+                <div class="relative">
+                    <label for="inches" class="block text-sm font-medium text-gray-700 mb-1">英寸 (in)</label>
+                    <div class="relative flex">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 z-10">
+                            <i class="fa fa-arrows-h"></i>
+                        </span>
+                        <input type="number" id="inches" class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-l-lg input-focus transition-all duration-200 no-spinner" placeholder="输入英寸数" min="0">
+                        <button class="copy-btn" data-target="inches" title="复制英寸数值">
+                            <i class="fa fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 英尺输入框 -->
+                <div class="relative md:col-span-2 lg:col-span-1">
+                    <label for="feet" class="block text-sm font-medium text-gray-700 mb-1">英尺 (ft)</label>
+                    <div class="relative flex">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 z-10">
+                            <i class="fa fa-arrows-h"></i>
+                        </span>
+                        <input type="number" id="feet" class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-l-lg input-focus transition-all duration-200 no-spinner" placeholder="输入英尺数" min="0">
+                        <button class="copy-btn" data-target="feet" title="复制英尺数值">
+                            <i class="fa fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 对比展示和复制区域 -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 card-shadow">
+            <h2 class="text-xl font-semibold mb-5 text-gray-800 flex items-center">
+                <i class="fa fa-exchange text-primary mr-2"></i>
+                对比格式展示
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- 厘米/英寸展示框 -->
+                <div class="relative">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">厘米/英寸 (cm/in)</label>
+                    <div class="flex">
+                        <input type="text" id="cm-in-display" class="flex-1 pl-3 pr-3 py-3 border border-gray-300 rounded-l-lg bg-gray-50 input-focus transition-all duration-200" readonly>
+                        <button id="copy-cm-in" class="bg-primary hover:bg-primary/90 text-white px-4 py-3 rounded-r-lg btn-effect flex items-center">
+                            <i class="fa fa-copy mr-1"></i> 复制
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 米/英尺展示框 -->
+                <div class="relative">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">米/英尺 (m/ft)</label>
+                    <div class="flex">
+                        <input type="text" id="m-ft-display" class="flex-1 pl-3 pr-3 py-3 border border-gray-300 rounded-l-lg bg-gray-50 input-focus transition-all duration-200" readonly>
+                        <button id="copy-m-ft" class="bg-secondary hover:bg-secondary/90 text-white px-4 py-3 rounded-r-lg btn-effect flex items-center">
+                            <i class="fa fa-copy mr-1"></i> 复制
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 换算说明 -->
+            <div class="text-sm text-gray-600 bg-blue-50 p-4 rounded-lg border border-blue-100">
+                <h3 class="font-medium text-primary mb-2 flex items-center">
+                    <i class="fa fa-info-circle mr-1"></i> 换算说明
+                </h3>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>1 米 = 100 厘米 = 1000 毫米</li>
+                    <li>1 英尺 = 12 英寸 ≈ 30.48 厘米</li>
+                    <li>1 英寸 ≈ 2.54 厘米</li>
+                    <li>每个输入框右侧的复制按钮可单独复制对应单位的数值</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 页脚
+        <footer class="mt-10 text-center text-gray-500 text-sm">
+            <p>长度单位换算器 | 精确转换，简单易用</p>
+        </footer> -->
+    </div>
+    <script src="./static/js/script.js"></script>
+    <!-- 复制成功/失败提示 -->
+    <div id="copy-toast" class="fixed bottom-5 right-5 px-4 py-2 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center">
+        <i id="toast-icon" class="mr-2"></i>
+        <span id="toast-message"></span>
+    </div>
+</body>
+</html>
+    
